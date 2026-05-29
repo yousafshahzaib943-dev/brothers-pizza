@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Brothers Pizza</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">Admin Panel</div>
+    <div class="nav-links">
+      <a href="index.html">Back to Site</a>
+      <a href="#" id="logoutBtn" style="display:none; color: var(--neon-red);">Logout</a>
+    </div>
+  </header>
+
+  <section id="loginSection" class="login-box">
+    <h2 class="section-title">Admin Login</h2>
+    <div class="admin-form">
+      <input type="password" id="password" placeholder="Enter Password">
+      <button class="btn-primary" id="loginBtn">Login</button>
+    </div>
+  </section>
+
+  <section id="dashboardSection" class="admin-container" style="display: none;">
+    
+    <h2 style="color: var(--neon-green); margin-bottom: 20px;">Manage Menu Items</h2>
+    <div class="admin-form">
+      <input type="text" id="itemName" placeholder="Item Name (e.g. Tikka Pizza)">
+      <select id="itemCategory">
+        <option value="Pizza">Pizza</option>
+        <option value="Special Pizza">Special Pizza</option>
+        <option value="Burgers">Burgers</option>
+        <option value="Wings">Wings</option>
+        <option value="Fries">Fries</option>
+        <option value="Shawarma">Shawarma</option>
+        <option value="Pasta">Pasta</option>
+        <option value="Paratha">Paratha</option>
+        <option value="Shakes">Shakes</option>
+        <option value="Ice Cream">Ice Cream</option>
+        <option value="Drinks">Drinks</option>
+      </select>
+      <input type="text" id="itemImage" placeholder="Image URL">
+      <div style="display:flex; gap:10px;">
+        <input type="number" id="priceS" placeholder="Price (S)">
+        <input type="number" id="priceM" placeholder="Price (M)">
+        <input type="number" id="priceL" placeholder="Price (L)">
+        <input type="number" id="priceXL" placeholder="Price (XL)">
+      </div>
+      <button class="btn-secondary" id="addItemBtn">Add/Update Item</button>
+    </div>
+
+    <table class="admin-table" id="menuTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Category</th>
+          <th>S/M/L/XL</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2 style="color: var(--neon-green); margin-bottom: 20px; margin-top: 50px;">Manage Deals</h2>
+    <div class="admin-form">
+      <input type="text" id="dealName" placeholder="Deal Name (e.g. Deal 1)">
+      <input type="number" id="dealPrice" placeholder="Price">
+      <textarea id="dealItems" placeholder="Items (e.g. 1 Medium Pizza + 1 Drink)"></textarea>
+      <input type="text" id="dealImage" placeholder="Image URL">
+      <button class="btn-secondary" id="addDealBtn">Add/Update Deal</button>
+    </div>
+
+    <table class="admin-table" id="dealsTable">
+      <thead>
+        <tr>
+          <th>Deal Name</th>
+          <th>Price</th>
+          <th>Items</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2 style="color: var(--neon-green); margin-bottom: 20px; margin-top: 50px;">Bulk Upload CSV (Menu)</h2>
+    <div class="admin-form">
+      <input type="file" id="csvFile" accept=".csv">
+      <button class="btn-primary" id="uploadCsvBtn">Upload & Update Rates</button>
+      <p style="font-size: 0.8rem; color: #ccc;">CSV format: Name,Category,ImageURL,PriceS,PriceM,PriceL,PriceXL</p>
+    </div>
+
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>
